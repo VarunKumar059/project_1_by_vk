@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - Online Education</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #333;
+        }
+
+        /* Navbar */
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        .login-btn {
+            background: #3b82f6;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 480px;
+            background: linear-gradient(120deg, #172554, #2563eb);
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 60px 8%;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .hero button {
+            background: #facc15;
+            color: #172554;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* General Sections */
+        section {
+            padding: 65px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        /* Search */
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto 35px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        /* Courses */
+        .course-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .course-info {
+            padding: 20px;
+        }
+
+        .course-info h3 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .course-info p {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .course-info button {
+            padding: 10px 18px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* About */
+        .about {
+            background: white;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+            background: #eaf1ff;
+        }
+
+        .stat h2 {
+            color: #2563eb;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        /* Contact */
+        .contact-form {
+            max-width: 550px;
+            margin: auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Mobile */
+        @media(max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="logo">EduLearn</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="#login" class="login-btn">Login</a>
+        </nav>
+    </header>
+
+    <!-- Home -->
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <h1>Learn Today, Lead Tomorrow!</h1>
+
+            <p>
+                Welcome to EduLearn. Discover new skills,
+                improve your knowledge and achieve your dreams
+                with our online educational platform.
+            </p>
+
+            <button onclick="goToCourses()">Explore Courses</button>
+        </div>
+    </div>
+
+    <!-- Courses -->
+    <section id="courses">
+
+        <div class="section-title">
+            <h2>Our Popular Courses</h2>
+            <p>Choose your favourite course and start learning.</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Search courses..." onkeyup="searchCourses()">
+        </div>
+
+        <div class="course-container" id="courseList">
+
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="Web Development">
+
+                <div class="course-info">
+                    <h3>Web Development</h3>
+                    <p>Learn HTML, CSS and JavaScript from basics.</p>
+                    <button onclick="enroll('Web Development')">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=600" alt="Programming">
+
+                <div class="course-info">
+                    <h3>Programming</h3>
+                    <p>Learn programming concepts and coding skills.</p>
+                    <button onclick="enroll('Programming')">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600" alt="Data Science">
+
+                <div class="course-info">
+                    <h3>Data Science</h3>
+                    <p>Explore data analysis and visualization.</p>
+                    <button onclick="enroll('Data Science')">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=600" alt="Python">
+
+                <div class="course-info">
+                    <h3>Python</h3>
+                    <p>Start learning Python programming easily.</p>
+                    <button onclick="enroll('Python')">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+        <div class="stat">
+            <h2>500+</h2>
+            <p>Students</p>
+        </div>
+
+        <div class="stat">
+            <h2>20+</h2>
+            <p>Courses</p>
+        </div>
+
+        <div class="stat">
+            <h2>15+</h2>
+            <p>Expert Teachers</p>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="section-title">
+            <h2>About EduLearn</h2>
+        </div>
+
+        <p>
+            EduLearn is an online educational platform designed
+            to make learning simple and accessible for everyone.
+            Our goal is to help students develop technical skills,
+            improve their knowledge and prepare for a successful
+            future through quality educational resources.
+        </p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>Have any questions? Send us a message.</p>
+        </div>
+
+        <form class="contact-form" onsubmit="sendMessage(event)">
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Your Email" required>
+
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Login -->
+    <section id="login" class="about">
+        <div class="section-title">
+            <h2>Student Login</h2>
+            <p>Login to your learning account.</p>
+        </div>
+
+        <form class="contact-form" onsubmit="login(event)">
+            <input type="email" placeholder="Email Address" required>
+
+            <input type="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 EduLearn. All Rights Reserved.</p>
+        <p>Learn More. Achieve More.</p>
+    </footer>
+
+    <script>
+
+        // Explore Courses
+        function goToCourses() {
+            document.getElementById("courses").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        // Search Courses
+        function searchCourses() {
+            let input = document.getElementById("search")
+                .value.toLowerCase();
+
+            let cards = document.querySelectorAll(".course-card");
+
+            cards.forEach(card => {
+                let title = card.querySelector("h3")
+                    .innerText.toLowerCase();
+
+                card.style.display = title.includes(input)
+                    ? "block" : "none";
+            });
+        }
+
+        // Enroll
+        function enroll(course) {
+            alert("You selected the " + course + " course!");
+        }
+
+        // Contact Form
+        function sendMessage(event) {
+            event.preventDefault();
+            alert("Thank you! Your message has been submitted.");
+            event.target.reset();
+        }
+
+        // Login
+        function login(event) {
+            event.preventDefault();
+            alert("Demo login successful! This is a front-end project.");
+            event.target.reset();
+        }
+
+    </script>
+
+</body>
+
+</html>
